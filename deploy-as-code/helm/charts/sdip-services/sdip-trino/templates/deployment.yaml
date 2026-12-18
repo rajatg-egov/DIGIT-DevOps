@@ -71,6 +71,10 @@ spec:
               valueFrom: { secretKeyRef: { name: {{ $cfg.passwordSecret }}, key: MSSQL_SA_PASSWORD } }
             - name: ORACLE_APP_USER_PASSWORD
               valueFrom: { secretKeyRef: { name: {{ $cfg.passwordSecret }}, key: ORACLE_APP_USER_PASSWORD } }
+            {{- if $cfg.postgres.enabled }}
+            - name: SDIP_PG_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $cfg.passwordSecret }}, key: SDIP_PG_PASSWORD } }
+            {{- end }}
           ports:
             - name: http
               containerPort: 8080

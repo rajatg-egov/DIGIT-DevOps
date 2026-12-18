@@ -10,6 +10,14 @@ data:
   {{ base $path }}: |-
 {{ $.Files.Get $path | indent 4 }}
 {{- end }}
+{{- $cfg := mergeOverwrite (deepCopy .Values) (get .Values .Chart.Name | default dict) }}
+{{- if $cfg.postgres.enabled }}
+  sdip_pg.properties: |-
+    connector.name=postgresql
+    connection-url={{ required "sdip-trino.postgres.url is required" $cfg.postgres.url }}
+    connection-user={{ required "sdip-trino.postgres.user is required" $cfg.postgres.user }}
+    connection-password=${ENV:SDIP_PG_PASSWORD}
+{{- end }}
 ---
 # Sign-in, read-only access rules and the password-file generator.
 apiVersion: v1

@@ -56,6 +56,11 @@ cluster-configs:
         ## releaseName to the element name), and both charts expose port 8080.
         sdip-backend: "http://sdip-backend.sdip:8080/"
         sdip-ui: "http://sdip-ui.sdip:8080/"
+        ## Analytics stack (sdip-services/sdip-*). Trino is HTTPS-only with a
+        ## password; clients verify it with ca.crt from Secret sdip-trino-tls.
+        sdip-trino: "https://sdip-trino.sdip:8443/"
+        sdip-analytics: "http://sdip-analytics.sdip:8787/"
+        sdip-clickhouse: "http://sdip-clickhouse.sdip:8123/"
 
         ## Shared DIGIT platform services, which run in the egov namespace. The
         ## ConfigMap lives in sdip, so every entry must be namespace-qualified --

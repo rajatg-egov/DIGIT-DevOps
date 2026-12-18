@@ -19,6 +19,15 @@ imagePullSecrets: []
 # does not enforce NetworkPolicy (AKS network-policy: none), so the password
 # is the boundary.
 passwordSecret: sdip-analytics-stack
+
+# Optional catalog sdip_pg: the SDIP analytics PostgreSQL database (read-only
+# role, see docs/sdip/postgres-accounts.sql). Off until DevOps has created the
+# database and set sdipPgPassword in sdip-analytics-stack; when on, the
+# catalog is read-only like the others (files/etc/rules.json).
+postgres:
+  enabled: false
+  url: "jdbc:postgresql://postgresql-18-rw.backbone-3-0.svc.cluster.local:5432/sdip_analytics"
+  user: sdip_analytics_ro
 trinoUser: sdip
 oracleAppUser: sdip
 
